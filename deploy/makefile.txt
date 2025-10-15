@@ -1,0 +1,28 @@
+# Qwen3-4B (LoRA 已合并，llama.cpp 转 GGUF)
+# 将下面 FROM 的路径改成你的 GGUF 文件，比如 D:\models\qwen3-4b-med-q4_k_m.gguf
+FROM D:\models\qwen3-4b-med-q4_k_m.gguf
+
+# 使用 ChatML 模板（Qwen 系列通用）
+TEMPLATE """
+{{- if .System -}}<|im_start|>system
+{{ .System }}<|im_end|>
+{{- end -}}
+{{- range .Messages -}}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{- end -}}<|im_start|>assistant
+"""
+
+# 可按需调整的系统提示（可留空，或在创建模型时通过 --system 传入）
+SYSTEM """
+你是一个针对中文医学问答优化的 Qwen3-4B 模型，回答简洁、专业，引用尽量给出来源。
+"""
+
+# 推理参数（按你机器与需求微调）
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER top_k 40
+PARAMETER repeat_penalty 1.1
+
+# 建议的停止词，避免多余补全
+STOP "<|im_end|>"
