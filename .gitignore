@@ -3,3 +3,4 @@ model/
 *.bin 
 *.pt 
 *.ckpt
+deploy/.env 
